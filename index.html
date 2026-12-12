@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo therapist</title>
+<meta name="description" content="A private, self-guided meaning coach: logotherapy, ikigai, Naikan, Stoic and existential exercises with a notebook that stays in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="tabs"><div class="wrap"><nav aria-label="Sections">
+<a href="#today" data-tab="today">Today</a>
+<a href="#compass" data-tab="compass">Compass</a>
+<a href="#talk" data-tab="talk">Talk</a>
+<a href="#exercises" data-tab="exercises">Exercises</a>
+<a href="#notebook" data-tab="notebook">Notebook</a>
+</nav></div></header>
+
+<main class="wrap">
+
+<!-- TODAY -->
+<section class="view on" id="today">
+<div class="hero">
+<div class="logos" aria-hidden="true">λό<i>γ</i>ος</div>
+<p class="gloss">logos · Greek for meaning</p>
+<svg class="ridge" viewBox="0 0 680 54" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,50 60,38 110,44 170,20 215,34 270,10 320,30 380,22 430,40 500,14 560,36 620,28 680,46"/><polyline class="lit" points="215,34 270,10 320,30"/></svg>
+<h1 class="q big">A place to ask what your life is asking of you.</h1>
+<p class="lede muted">Logotherapy is Viktor Frankl's method. It holds that people stay well when they have something to live for, and that meaning is found, not invented. This tool walks you through his questions and techniques, with ikigai, Naikan, Stoic and existential exercises alongside.</p>
+</div>
+
+<div class="block stack">
+<h2>Three places meaning is found</h2>
+<div class="paths">
+<div><b>Creating</b><span class="muted small">What you give: work, deeds, things you make.</span></div>
+<div><b>Experiencing</b><span class="muted small">What you receive: people, beauty, moments.</span></div>
+<div><b>Stance</b><span class="muted small">The attitude you take to what you cannot change.</span></div>
+</div>
+</div>
+
+<div class="block stack">
+<h2>Other traditions in the toolkit</h2>
+<p class="muted">Frankl is the spine. Four neighbours ask the same question from other angles, and each has exercises here.</p>
+<dl class="trads">
+<div><dt>Ikigai</dt><dd>Japan. What makes a morning worth getting up for, large or small.</dd></div>
+<div><dt>Naikan</dt><dd>Japan. Looking at your life through what you received, gave and cost others.</dd></div>
+<div><dt>Stoicism</dt><dd>Epictetus, Seneca, Marcus Aurelius. Put your effort only where you have a say.</dd></div>
+<div><dt>Existentialism</dt><dd>Nietzsche, Sartre. You are the sum of your choices, so choose on purpose.</dd></div>
+</dl>
+</div>
+
+<div class="block card stack">
+<p class="small muted" id="qdate">Today's question</p>
+<p class="q" id="dailyQ">What did today ask of you, and how did you answer?</p>
+<label class="small muted" for="dailyA">Your answer, a few honest lines</label>
+<textarea id="dailyA"></textarea>
+<div class="row"><button class="btn" id="dailySave" type="button">Save to notebook</button><span class="saved" id="dailySaved" role="status"></span></div>
+</div>
+
+<div class="block card stack">
+<h3>This week's task</h3>
+<p class="small muted">One concrete thing that is yours to do. Small enough to finish, specific enough to check.</p>
+<div class="task"><input type="checkbox" id="taskDone" aria-label="Task done"><input type="text" id="taskText" placeholder="For example: call my father on Sunday and ask about his year"></div>
+<span class="saved" id="taskSaved" role="status"></span>
+</div>
+
+<div class="block stack" id="todayCompass"></div>
+</section>
+
+<!-- COMPASS -->
+<section class="view" id="compass">
+<div class="block stack">
+<h2>Meaning compass</h2>
+<p class="muted">Nine statements about the last two weeks. It shows which of the three paths is carrying you and which is neglected. This is a reflection aid, not a clinical test.</p>
+</div>
+<form id="compassForm"></form>
+<div class="block row"><button class="btn" id="compassGo" type="button">Show my compass</button><span class="small muted" id="compassHint" role="status"></span></div>
+<div class="block card stack" id="compassOut" hidden></div>
+</section>
+
+<!-- TALK -->
+<section class="view" id="talk">
+<div class="block stack">
+<h2>Talk it through</h2>
+<p class="muted">A Socratic conversation in Frankl's style that also draws on ikigai, Naikan, Stoic and existential thinking. It asks more than it tells, one question at a time, and it will disagree with you when that helps. Answers come from Claude. The conversation is stored only in this browser.</p>
+<div class="chips" id="starters">
+<button class="chip" type="button">I feel stuck and I don't know what I want</button>
+<button class="chip" type="button">My work feels pointless lately</button>
+<button class="chip" type="button">I have a decision I keep avoiding</button>
+<button class="chip" type="button">Something happened that I can't change</button>
+<button class="chip" type="button">I overthink everything about myself</button>
+<button class="chip" type="button">Help me find my ikigai</button>
+</div>
+</div>
+<div class="crisis block" id="crisisTalk" hidden></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="composer"><label class="small muted sr" for="chatIn">Your message</label><textarea id="chatIn" placeholder="Write what is on your mind"></textarea><button class="btn" id="chatSend" type="button">Send</button></div>
+<div class="block card stack">
+<label for="takeaway"><b>What are you taking from this conversation?</b></label>
+<textarea id="takeaway" placeholder="One sentence in your own words"></textarea>
+<div class="row"><button class="btn ghost" id="takeSave" type="button">Save takeaway to notebook</button><button class="btn ghost" id="chatClear" type="button">Clear conversation</button><span class="saved" id="takeSaved" role="status"></span></div>
+</div>
+</section>
+
+<!-- EXERCISES -->
+<section class="view" id="exercises">
+<div class="block stack">
+<h2>Exercises</h2>
+<p class="muted">Fourteen written exercises: eight from logotherapy, six from ikigai, Naikan, Stoicism and existential philosophy. Each takes five to fifteen minutes. Your drafts stay in this browser as you type.</p>
+<div class="chips" id="exFilter" role="group" aria-label="Filter by tradition"></div>
+<div class="exlist" id="exList"></div>
+</div>
+<div class="block card stack" id="exBody"></div>
+</section>
+
+<!-- NOTEBOOK -->
+<section class="view" id="notebook">
+<div class="block stack">
+<h2>Notebook</h2>
+<p class="muted">Everything you save lands here, newest first. It lives in this browser only: nobody else can read it, and it does not follow you to another device. Use Copy all to keep a backup.</p>
+<div class="row"><button class="btn ghost" id="copyAll" type="button">Copy all</button><span class="saved" id="copySaved" role="status"></span></div>
+</div>
+<div class="block" id="entries"></div>
+</section>
+
+<footer class="stack">
+<div class="crisis" id="crisisFoot">
+<p><b>This is a self-help tool, not a therapist.</b> It does not diagnose or treat anything. If low mood, anxiety or emptiness lasts for weeks, talk to your GP or a psychologist.</p>
+<p class="gap">If you are thinking about ending your life or you are in danger, call your local emergency number now (112 in the EU). In the Netherlands call 113 or 0800-0113, free and anonymous, day and night, or chat at <a href="https://www.113.nl" rel="noopener noreferrer">113.nl</a>. Elsewhere, find a line at <a href="https://findahelpline.com" rel="noopener noreferrer">findahelpline.com</a>.</p>
+</div>
+<p class="small muted">Based on the ideas of Viktor E. Frankl (1905–1997), Vienna, founder of logotherapy and existential analysis.</p>
+</footer>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
